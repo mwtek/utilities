@@ -233,9 +233,8 @@ public class MiiEncounter extends Encounter
     // Check for matches in ICU location IDs based on whether we want to include only active
     // periods.
     return this.getLocation().stream()
-        .filter(
-            location ->
-                !checkActiveOnly || (location.hasPeriod() && !location.getPeriod().hasEnd()))
+        .filter(location ->
+            !checkActiveOnly || (location.hasPeriod() && !location.getPeriod().hasEnd()))
         .anyMatch(location -> icuLocationIds.contains(location.getLocation().getIdBase()));
   }
 
@@ -257,11 +256,9 @@ public class MiiEncounter extends Encounter
   public List<EncounterLocationComponent> getIcuLocationComponents(
       Collection<String> icuLocationIds, boolean checkActiveOnly) {
     return this.getLocation().stream()
-        .filter(
-            location ->
-                icuLocationIds.contains(location.getLocation().getIdBase())
-                    && (!checkActiveOnly
-                        || (location.hasPeriod() && !location.getPeriod().hasEnd())))
+        .filter(location ->
+            icuLocationIds.contains(location.getLocation().getIdBase())
+                && (!checkActiveOnly || (location.hasPeriod() && !location.getPeriod().hasEnd())))
         .collect(Collectors.toList());
   }
 
@@ -423,12 +420,10 @@ public class MiiEncounter extends Encounter
    */
   public boolean isSemiStationary() {
     return !this.getType().stream()
-        .filter(
-            x ->
-                x.hasCoding(CASETYPE_CONTACT_ART_SYSTEM, CASETYPE_PARTSTATIONARY)
-                    || x.hasCoding(CASETYPE_CONTACT_ART_SYSTEM, CASETYPE_PARTSTATIONARY_DAY_CLINIC)
-                    || x.hasCoding(
-                        CASETYPE_CONTACT_ART_SYSTEM, CASETYPE_PARTSTATIONARY_NIGHT_CLINIC))
+        .filter(x ->
+            x.hasCoding(CASETYPE_CONTACT_ART_SYSTEM, CASETYPE_PARTSTATIONARY)
+                || x.hasCoding(CASETYPE_CONTACT_ART_SYSTEM, CASETYPE_PARTSTATIONARY_DAY_CLINIC)
+                || x.hasCoding(CASETYPE_CONTACT_ART_SYSTEM, CASETYPE_PARTSTATIONARY_NIGHT_CLINIC))
         .toList()
         .isEmpty();
   }
@@ -441,17 +436,15 @@ public class MiiEncounter extends Encounter
    */
   public static String getContactType(List<CodeableConcept> listType) {
     StringBuilder contactType = new StringBuilder();
-    listType.forEach(
-        ccType ->
-            ccType
-                .getCoding()
-                .forEach(
-                    codingType -> {
-                      if (codingType.hasSystem()
-                          && codingType.getSystem().equals(CASETYPE_CONTACT_ART_SYSTEM)) {
-                        contactType.append(codingType.getCode());
-                      }
-                    }));
+    listType.forEach(ccType ->
+        ccType
+            .getCoding()
+            .forEach(codingType -> {
+              if (codingType.hasSystem()
+                  && codingType.getSystem().equals(CASETYPE_CONTACT_ART_SYSTEM)) {
+                contactType.append(codingType.getCode());
+              }
+            }));
 
     return !contactType.isEmpty() ? contactType.toString() : null;
   }
@@ -538,12 +531,11 @@ public class MiiEncounter extends Encounter
     final String DISCHARGE_DIAGNOSIS_CODE = "DD";
 
     return this.getDiagnosis().stream()
-        .filter(
-            dc ->
-                dc.hasUse()
-                    && dc.hasCondition()
-                    && !dc.getCondition().isEmpty()
-                    && dc.getUse().hasCoding(DIAGNOSIS_ROLE_SYSTEM, DISCHARGE_DIAGNOSIS_CODE))
+        .filter(dc ->
+            dc.hasUse()
+                && dc.hasCondition()
+                && !dc.getCondition().isEmpty()
+                && dc.getUse().hasCoding(DIAGNOSIS_ROLE_SYSTEM, DISCHARGE_DIAGNOSIS_CODE))
         .map(dc -> extractReferenceId(dc.getCondition()))
         .collect(Collectors.toList());
   }

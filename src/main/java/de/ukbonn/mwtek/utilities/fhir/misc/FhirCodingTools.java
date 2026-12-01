@@ -67,10 +67,9 @@ public class FhirCodingTools {
   public static boolean isCodeInCodesystem(
       List<Coding> codings, Collection<String> codeSystemEntries, Collection<String> systems) {
     return systems.stream()
-        .anyMatch(
-            system ->
-                hasCodeBySystem(codings, system)
-                    && codeSystemEntries.contains(getCodeBySystem(codings, system)));
+        .anyMatch(system ->
+            hasCodeBySystem(codings, system)
+                && codeSystemEntries.contains(getCodeBySystem(codings, system)));
   }
 
   /**

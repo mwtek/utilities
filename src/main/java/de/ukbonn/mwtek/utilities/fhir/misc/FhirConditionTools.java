@@ -43,13 +43,12 @@ public class FhirConditionTools {
       Collection<MiiCondition> ukbConditions, String icdCode) {
     Set<String> caseIds = new HashSet<>();
     if (ukbConditions != null) {
-      ukbConditions.forEach(
-          condition -> {
-            if (condition.hasCode() && condition.getCode().hasCoding(ICD, icdCode)) {
-              // Check each code and break if at least 1 got found
-              caseIds.add(condition.getCaseId());
-            }
-          });
+      ukbConditions.forEach(condition -> {
+        if (condition.hasCode() && condition.getCode().hasCoding(ICD, icdCode)) {
+          // Check each code and break if at least 1 got found
+          caseIds.add(condition.getCaseId());
+        }
+      });
     }
     return caseIds;
   }
@@ -63,14 +62,11 @@ public class FhirConditionTools {
 
     // Checking matches
     return ukbConditions.parallelStream()
-        .filter(
-            condition ->
-                condition.hasCode()
-                    && condition.getCode().getCoding().stream()
-                        .anyMatch(
-                            coding ->
-                                ICD.equals(coding.getSystem())
-                                    && icdCodes.contains(coding.getCode())))
+        .filter(condition ->
+            condition.hasCode()
+                && condition.getCode().getCoding().stream()
+                    .anyMatch(coding ->
+                        ICD.equals(coding.getSystem()) && icdCodes.contains(coding.getCode())))
         .collect(Collectors.toSet());
   }
 
@@ -149,11 +145,10 @@ public class FhirConditionTools {
     CodeableConcept codeableConcept = codeExtractor.apply(resource);
     return codeableConcept != null
         && codeableConcept.getCoding().stream()
-            .anyMatch(
-                coding ->
-                    expectedSystem.equals(coding.getSystem())
-                        && coding.getCode() != null
-                        && icdCodes.stream().anyMatch(code -> coding.getCode().startsWith(code)));
+            .anyMatch(coding ->
+                expectedSystem.equals(coding.getSystem())
+                    && coding.getCode() != null
+                    && icdCodes.stream().anyMatch(code -> coding.getCode().startsWith(code)));
   }
 
   /**

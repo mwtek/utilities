@@ -94,10 +94,9 @@ public class ListTools {
 
   public static List<String> commaSeparatedStringsIntoList(List<String> inputStrings) {
     List<String> result = new ArrayList<>();
-    inputStrings.forEach(
-        x -> {
-          result.addAll(commaSeparatedStringIntoList(x));
-        });
+    inputStrings.forEach(x -> {
+      result.addAll(commaSeparatedStringIntoList(x));
+    });
     return result;
   }
 

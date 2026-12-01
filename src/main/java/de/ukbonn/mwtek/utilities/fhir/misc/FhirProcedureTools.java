@@ -50,13 +50,12 @@ public class FhirProcedureTools {
       Collection<MiiProcedure> ukbProcedures, String snomedCodes) {
     Set<String> caseIds = new HashSet<>();
     if (ukbProcedures != null) {
-      ukbProcedures.forEach(
-          procedure -> {
-            if (procedure.hasCode() && procedure.getCode().hasCoding(SNOMED, snomedCodes)) {
-              // Check each code and break if at least 1 got found
-              caseIds.add(procedure.getCaseId());
-            }
-          });
+      ukbProcedures.forEach(procedure -> {
+        if (procedure.hasCode() && procedure.getCode().hasCoding(SNOMED, snomedCodes)) {
+          // Check each code and break if at least 1 got found
+          caseIds.add(procedure.getCaseId());
+        }
+      });
     }
     return caseIds;
   }
@@ -80,9 +79,8 @@ public class FhirProcedureTools {
     // Checking matches
     return procedure.hasCode()
         && procedure.getCode().getCoding().stream()
-            .anyMatch(
-                coding ->
-                    SNOMED.equals(coding.getSystem()) && snomedCodes.contains(coding.getCode()));
+            .anyMatch(coding ->
+                SNOMED.equals(coding.getSystem()) && snomedCodes.contains(coding.getCode()));
   }
 
   /**
@@ -128,11 +126,10 @@ public class FhirProcedureTools {
     // Check if any coding code starts with the given opsCode prefix
     return procedure.hasCode()
         && procedure.getCode().getCoding().stream()
-            .anyMatch(
-                coding ->
-                    OPS.equals(coding.getSystem())
-                        && coding.getCode() != null
-                        && coding.getCode().startsWith(opsCodePrefix));
+            .anyMatch(coding ->
+                OPS.equals(coding.getSystem())
+                    && coding.getCode() != null
+                    && coding.getCode().startsWith(opsCodePrefix));
   }
 
   /**

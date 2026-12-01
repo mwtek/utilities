@@ -53,18 +53,17 @@ public class ResourceConverter {
   public static List<? extends DomainResource> convert(
       List<? extends DomainResource> res, boolean check) {
     List<DomainResource> resources = new ArrayList<>();
-    res.forEach(
-        temp -> {
-          try {
-            resources.add(convert(temp, check));
-          } catch (IllegalArgumentException ex) {
-            log.error(
-                "Unable to convert ressource with id {} from type {}. Empty mandatory field: {}",
-                temp.getId(),
-                temp.fhirType(),
-                ex.getMessage());
-          }
-        });
+    res.forEach(temp -> {
+      try {
+        resources.add(convert(temp, check));
+      } catch (IllegalArgumentException ex) {
+        log.error(
+            "Unable to convert ressource with id {} from type {}. Empty mandatory field: {}",
+            temp.getId(),
+            temp.fhirType(),
+            ex.getMessage());
+      }
+    });
     return resources;
   }
 
@@ -134,10 +133,8 @@ public class ResourceConverter {
 
     // store the ID of each location WITHOUT the resource type
     e.getLocation()
-        .forEach(
-            loc ->
-                loc.getLocation()
-                    .setIdElement(new StringType(extractReferenceId(loc.getLocation()))));
+        .forEach(loc ->
+            loc.getLocation().setIdElement(new StringType(extractReferenceId(loc.getLocation()))));
     res.setLocation(e.getLocation());
 
     return res;
@@ -433,30 +430,29 @@ public class ResourceConverter {
   public static List<ResourceType> convertResourceTypesInObject(
       Collection<String> listResourceTypesPrimitive) {
     List<ResourceType> listResourceTypeOutput = new ArrayList<>();
-    listResourceTypesPrimitive.forEach(
-        resourceType -> {
-          switch (resourceType.toLowerCase()) {
-            case "condition" -> listResourceTypeOutput.add(ResourceType.Condition);
-            case "consent" -> listResourceTypeOutput.add(ResourceType.Consent);
-            case "diagnosticreport" -> listResourceTypeOutput.add(ResourceType.DiagnosticReport);
-            case "encounter" -> listResourceTypeOutput.add(ResourceType.Encounter);
-            case "location" -> listResourceTypeOutput.add(ResourceType.Location);
-            case "list" -> listResourceTypeOutput.add(ResourceType.List);
-            case "medication" -> listResourceTypeOutput.add(ResourceType.Medication);
-            case "medicationstatement" ->
-                listResourceTypeOutput.add(ResourceType.MedicationAdministration);
-            case "medicationadministration" ->
-                listResourceTypeOutput.add(ResourceType.MedicationStatement);
-            case "medicationrequest" -> listResourceTypeOutput.add(ResourceType.MedicationRequest);
-            case "observation" -> listResourceTypeOutput.add(ResourceType.Observation);
-            case "questionnaireresponse" ->
-                listResourceTypeOutput.add(ResourceType.QuestionnaireResponse);
-            case "patient" -> listResourceTypeOutput.add(ResourceType.Patient);
-            case "procedure" -> listResourceTypeOutput.add(ResourceType.Procedure);
-            case "servicerequest" -> listResourceTypeOutput.add(ResourceType.ServiceRequest);
-            case "specimen" -> listResourceTypeOutput.add(ResourceType.Specimen);
-          }
-        });
+    listResourceTypesPrimitive.forEach(resourceType -> {
+      switch (resourceType.toLowerCase()) {
+        case "condition" -> listResourceTypeOutput.add(ResourceType.Condition);
+        case "consent" -> listResourceTypeOutput.add(ResourceType.Consent);
+        case "diagnosticreport" -> listResourceTypeOutput.add(ResourceType.DiagnosticReport);
+        case "encounter" -> listResourceTypeOutput.add(ResourceType.Encounter);
+        case "location" -> listResourceTypeOutput.add(ResourceType.Location);
+        case "list" -> listResourceTypeOutput.add(ResourceType.List);
+        case "medication" -> listResourceTypeOutput.add(ResourceType.Medication);
+        case "medicationstatement" ->
+            listResourceTypeOutput.add(ResourceType.MedicationAdministration);
+        case "medicationadministration" ->
+            listResourceTypeOutput.add(ResourceType.MedicationStatement);
+        case "medicationrequest" -> listResourceTypeOutput.add(ResourceType.MedicationRequest);
+        case "observation" -> listResourceTypeOutput.add(ResourceType.Observation);
+        case "questionnaireresponse" ->
+            listResourceTypeOutput.add(ResourceType.QuestionnaireResponse);
+        case "patient" -> listResourceTypeOutput.add(ResourceType.Patient);
+        case "procedure" -> listResourceTypeOutput.add(ResourceType.Procedure);
+        case "servicerequest" -> listResourceTypeOutput.add(ResourceType.ServiceRequest);
+        case "specimen" -> listResourceTypeOutput.add(ResourceType.Specimen);
+      }
+    });
     return listResourceTypeOutput;
   }
 }
