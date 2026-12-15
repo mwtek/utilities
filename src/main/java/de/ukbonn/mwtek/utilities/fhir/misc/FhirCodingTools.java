@@ -167,8 +167,10 @@ public class FhirCodingTools {
     if (codeableConcepts != null) {
       for (CodeableConcept concept : codeableConcepts) {
         if (concept.hasCoding()) {
-          return concept.getCoding().stream()
-              .anyMatch(coding -> referenceCodes.contains(coding.getCode()));
+            if(concept.getCoding().stream()
+                    .anyMatch(coding -> referenceCodes.contains(coding.getCode()))) {
+                return true;
+            }
         }
       }
     }
